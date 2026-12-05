@@ -7,13 +7,13 @@ if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-if (!defined('SS_ksf_FA_HRM')) {
-    define('SS_ksf_FA_HRM', 117 << 8);
+if (!defined('SS_KSF_HRM')) {
+    define('SS_KSF_HRM', 117 << 8);
 }
-if (!defined('SA_HRM_TRAINING_VIEW')) {
-    define('SA_HRM_TRAINING_VIEW', SS_ksf_FA_HRM | 22);
-    define('SA_HRM_TRAINING_MANAGE', SS_ksf_FA_HRM | 23);
-    define('SA_HRM_TRAINING_ADMIN', SS_ksf_FA_HRM | 24);
+if (!defined('SA_KSF_HRM_TRAINING_VIEW')) {
+    define('SA_KSF_HRM_TRAINING_VIEW', SS_KSF_HRM | 22);
+    define('SA_KSF_HRM_TRAINING_MANAGE', SS_KSF_HRM | 23);
+    define('SA_KSF_HRM_TRAINING_ADMIN', SS_KSF_HRM | 24);
 }
 class hooks_ksf_FA_HRM_Training extends hooks {
     const RESPONDERS = array('RELATED_TO_FIELDS', 'TRAINING_RESOLVE', 'TRAINING_FIELDS', 'TRAINING_LIST');
@@ -22,10 +22,10 @@ class hooks_ksf_FA_HRM_Training extends hooks {
     function install_tabs($app) { }
     function install_options($app) { }
     function install_access() {
-        $security_sections[SS_ksf_FA_HRM] = _("HRM Management");
-        $security_areas['SA_HRM_TRAINING_VIEW'] = array(SA_HRM_TRAINING_VIEW, _("View training courses"));
-        $security_areas['SA_HRM_TRAINING_MANAGE'] = array(SA_HRM_TRAINING_MANAGE, _("Manage training courses"));
-        $security_areas['SA_HRM_TRAINING_ADMIN'] = array(SA_HRM_TRAINING_ADMIN, _("Administer training"));
+        $security_sections[SS_KSF_HRM] = _("HRM Management");
+        $security_areas['SA_KSF_HRM_TRAINING_VIEW'] = array(SA_KSF_HRM_TRAINING_VIEW, _("View training courses"));
+        $security_areas['SA_KSF_HRM_TRAINING_MANAGE'] = array(SA_KSF_HRM_TRAINING_MANAGE, _("Manage training courses"));
+        $security_areas['SA_KSF_HRM_TRAINING_ADMIN'] = array(SA_KSF_HRM_TRAINING_ADMIN, _("Administer training"));
         return array($security_areas, $security_sections);
     }
     function activate_extension($company, $check_only = true) {
@@ -42,10 +42,10 @@ class hooks_ksf_FA_HRM_Training extends hooks {
     }
     public function getModuleConstants(&$data, $opts = null) {
         $data['constants'] = array(
-            'SS_ksf_FA_HRM' => SS_ksf_FA_HRM,
-            'SA_HRM_TRAINING_VIEW' => SA_HRM_TRAINING_VIEW,
-            'SA_HRM_TRAINING_MANAGE' => SA_HRM_TRAINING_MANAGE,
-            'SA_HRM_TRAINING_ADMIN' => SA_HRM_TRAINING_ADMIN,
+            'SS_KSF_HRM' => SS_KSF_HRM,
+            'SA_KSF_HRM_TRAINING_VIEW' => SA_KSF_HRM_TRAINING_VIEW,
+            'SA_KSF_HRM_TRAINING_MANAGE' => SA_KSF_HRM_TRAINING_MANAGE,
+            'SA_KSF_HRM_TRAINING_ADMIN' => SA_KSF_HRM_TRAINING_ADMIN,
         );
         return true;
     }
